@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog de Informática: Arquitectura y Programación de Bajo Nivel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<button class="theme-toggle" id="toggleBtn">🌙 Modo Oscuro</button>
+<h1>Explorando el Hardware y Bajo Nivel</h1>
+<p>Un enfoque práctico sobre Microprocesadores, Memorias y Assembler</p>
+</header>
+
+<main>
+<p class="intro-text">Bienvenido al blog académico. Haz clic en cada unidad para desplegar e interactuar con el contenido detallado.</p>
+
+<div class="accordion-item">
+<button class="accordion-header">
+<span>⚡ UNIDAD I: Microprocesadores y el Sistema de Memoria</span>
+<span class="arrow">▼</span>
+</button>
+
+<div class="accordion-content">
+<div class="content-padding">
+<h3>1. El Microprocesador (El Cerebro del Sistema)</h3>
+<p>El microprocesador es el circuito integrado central más complejo de una computadora. Se encarga de ejecutar los programas, desde el sistema operativo hasta las aplicaciones de usuario, realizando estrictamente operaciones lógicas y aritméticas en formato binario.</p>
+
+<h3>🧱 Organización Interna de la CPU</h3>
+<ul>
+<li><strong>Unidad de Control (UC):</strong> El núcleo operativo que busca las instrucciones en la memoria principal, las decodifica y dirige el flujo de datos entre los distintos componentes.</li>
+<li><strong>Unidad Aritmético-Lógica (ALU):</strong> El circuito encargado de realizar los cálculos matemáticos (sumas, restas) y operaciones lógicas (AND, OR, NOT).</li>
+<li><strong>Registros y Apuntadores:</strong> Almacenamientos temporales de ultra alta velocidad dentro del propio chip (ej. Acumulador, Contador de Programa).</li>
+</ul>
+
+<pre>
+┌─────────────────────────────────────────┐
+│ MICROPROCESADOR │
+│ ┌────────────────────┐ ┌───────────┐ │
+│ │ Unidad de Control │ │ Registros │ │
+│ └─────────┬──────────┘ └─────┬─────┘ │
+│ │ │ │
+│ ┌─────────▼───────────────────▼─────┐ │
+│ │ Unidad Aritmético-Lógica │ │
+│ └───────────────────────────────────┘ │
+└─────────────────────────────────────────┘
+</pre>
+
+<h3>🚌 Las Vías de Comunicación: Los Buses</h3>
+<p>El procesador se conecta con el resto de la placa base mediante pistas eléctricas llamadas buses:</p>
+<ol>
+<li><strong>Bus de Datos:</strong> Bidireccional. Mueve la información real entre la CPU, la memoria y los periféricos.</li>
+<li><strong>Bus de Direcciones:</strong> Unidireccional. La CPU indica la posición exacta de memoria o el dispositivo con el que quiere interactuar.</li>
+<li><strong>Bus de Control:</strong> Transporta señales de sincronización y comandos de estado (como lectura o escritura).</li>
+</ol>
+
+<h3>💾 El Sistema de Memoria e Interacción</h3>
+<p>La memoria almacena los datos e instrucciones esenciales. Existe una división fundamental en el hardware:</p>
+<blockquote>
+<strong>Memoria RAM (Random Access Memory):</strong> Lectura/escritura, volátil. Guarda los datos de los programas en ejecución. Al apagar el equipo, se vacía.<br><br>
+<strong>Memoria ROM (Read Only Memory):</strong> Solo lectura, no volátil. Contiene el firmware crítico de arranque del sistema (BIOS/UEFI).
+</blockquote>
+
+<h3>📐 Jerarquía, Memoria Virtual e Interrupciones</h3>
+<ul>
+<li><strong>Memoria Caché:</strong> Extremadamente rápida y pequeña, integrada en el procesador para evitar los tiempos de espera de la RAM.</li>
+<li><strong>Memoria Virtual:</strong> Técnica de los sistemas operativos para simular RAM utilizando espacio libre del almacenamiento secundario (SSD/HDD).</li>
+<li><strong>Interrupciones:</strong> Señales de hardware o software que detienen momentáneamente la ejecución de la CPU para atender un evento urgente (como una pulsación de tecla).</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="accordion-item">
+<button class="accordion-header">
+<span>💻 UNIDAD II: Lenguaje Ensamblador (Assembler)</span>
+<span class="arrow">▼</span>
+</button>
+
+<div class="accordion-content">
+<div class="content-padding">
+<h3>1. Introducción al Bajo Nivel</h3>
+<p>El lenguaje ensamblador traduce directamente los códigos de máquina binarios a mnemónicos legibles (MOV, ADD, SUB). Ofrece un control absoluto del hardware y optimización total de recursos.</p>
+
+<h3>📋 Directivas e Instrucciones Comunes</h3>
+<ul>
+<li><strong>Directivas (Órdenes al compilador):</strong> <code>DB</code> (Define Byte), <code>DW</code> (Define Word), <code>EQU</code> (Constantes).</li>
+<li><strong>Instrucciones (Órdenes a la CPU):</strong>
+<br><code>MOV dest, orig</code> (Copiar datos),
+<br><code>ADD / SUB</code> (Operaciones aritméticas),
+<br><code>CMP op1, op2</code> (Compara restando mentalmente para alterar banderas).
+</li>
+</ul>
+
+<h3>🔀 Estructuras de Control, Saltos y Ciclos</h3>
+<p>El flujo se altera manipulando el registro de instrucción mediante saltos:</p>
+<ul>
+<li><strong>Saltos Absolutos:</strong> <code>JMP etiqueta</code> (Salta sin importar condiciones).</li>
+<li><strong>Saltos Condicionales (Basados en Banderas):</strong>
+<br><code>JE / JZ</code> (Salta si es igual o cero),
+<br><code>JNE / JNZ</code> (Salta si no es igual o no cero).
+</li>
+<li><strong>Ciclos nativos:</strong> La instrucción <code>LOOP etiqueta</code> decrementa automáticamente el registro contador <code>CX</code> y salta hasta que este llega a cero.</li>
+</ul>
+
+<h3>🚩 Banderas Críticas (Flags)</h3>
+<p>Bits de estado modificados por la ALU tras cada operación:</p>
+<ul>
+<li><strong>Bandera de Cero (ZF):</strong> Se activa en <code>1</code> si el resultado de la última operación fue exactamente cero.</li>
+<li><strong>Bandera de Acarreo (CF):</strong> Se activa si hubo un desbordamiento o "llevada" fuera del límite del tamaño del registro.</li>
+</ul>
+
+<h3>📐 Modelos de Programas y Subrutinas</h3>
+<p>La directiva <code>.MODEL SMALL</code> estructura el programa separando el código y los datos en segmentos independientes de 64KB. Las <strong>subrutinas</strong> segmentan el código mediante bloques <code>PROC</code> y <code>ENDP</code>; se invocan con <code>CALL</code> (guardando el retorno en la pila) y finalizan con <code>RET</code>.</p>
+
+<h3>📝 Ejercicio Práctico de Programación (Suma básica x86)</h3>
+<pre>
+.MODEL SMALL
+.STACK 100h
+.DATA
+num1 DB 15 ; Primer número
+num2 DB 25 ; Segundo número
+resultado DB 0 ; Variable para almacenar el resultado
+
+.CODE
+MAIN PROC
+MOV AX, @DATA ; Inicializar segmento de datos
+MOV DS, AX
+
+MOV AL, num1 ; Cargar num1 en AL
+ADD AL, num2 ; Sumar num2 a AL (AL = 15 + 25)
+MOV resultado, AL ; Guardar el resultado en memoria
+
+MOV AH, 4Ch ; Función para terminar programa
+INT 21h
+MAIN ENDP
+END MAIN
+</pre>
+</div>
+</div>
+</div>
+
+</main>
+
+<footer>
+<p>Blog académico de Informática - Arquitectura y Bajo Nivel</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

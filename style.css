@@ -1,0 +1,278 @@
+/* =========================================
+1. VARIABLES Y CONFIGURACIÓN GLOBAL
+========================================= */
+:root {
+    --bg-color: #f4f7f6;
+    --text-color: #333333;
+    --header-bg: #2c3e50;
+    --header-text: #ffffff;
+    --card-bg: #ffffff;
+    --accent-color: #3498db;
+    --border-color: #e0e0e0;
+    --code-bg: #2c3e50;
+    }
+    
+    /* Variables aplicadas al activar el Modo Oscuro */
+    body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --header-bg: #1a1a1a;
+    --header-text: #ffffff;
+    --card-bg: #1e1e1e;
+    --accent-color: #2980b9;
+    --border-color: #333333;
+    --code-bg: #000000;
+    }
+    
+    body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s;
+    }
+    
+    /* =========================================
+    2. ESTRUCTURA GENERAL (LAYOUT)
+    ========================================= */
+    header {
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    padding: 2.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    position: relative;
+    }
+    
+    header h1 {
+    margin: 0;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    }
+    
+    header p {
+    margin: 0.6rem 0 0 0;
+    font-size: 1.1rem;
+    opacity: 0.85;
+    }
+    
+    .theme-toggle {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: background-color 0.2s, transform 0.1s;
+    }
+    
+    .theme-toggle:hover {
+    background-color: var(--border-color);
+    color: var(--text-color);
+    }
+    
+    .theme-toggle:active {
+    transform: scale(0.95);
+    }
+    
+    main {
+    max-width: 850px;
+    margin: 2.5rem auto;
+    padding: 0 20px;
+    }
+    
+    .intro-text {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.8;
+    }
+    
+    /* =========================================
+    3. ESTILOS DEL MENÚ DESPLEGABLE (ACORDEÓN)
+    ========================================= */
+    .accordion-item {
+    background-color: var(--card-bg);
+    margin-bottom: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    overflow: hidden;
+    transition: border-color 0.3s;
+    }
+    
+    .accordion-header {
+    width: 100%;
+    background-color: var(--card-bg);
+    color: var(--accent-color);
+    text-align: left;
+    padding: 1.6rem;
+    font-size: 1.35rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: inherit;
+    transition: background-color 0.2s;
+    }
+    
+    .accordion-header:hover {
+    background-color: rgba(52, 152, 219, 0.06);
+    }
+    
+    .accordion-header .arrow {
+    font-size: 0.9rem;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Bloque contenedor colapsado por defecto */
+    .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Espaciado interno para que el contenido respire */
+    .content-padding {
+    padding: 0 1.6rem 1.8rem 1.6rem;
+    border-top: 1px solid var(--border-color);
+    }
+    
+    /* Rotación de la flecha cuando el acordeón está abierto */
+    .accordion-item.active .accordion-header .arrow {
+    transform: rotate(180deg);
+    }
+    
+    /* =========================================
+    4. ELEMENTOS INTERNOS DEL CONTENIDO
+    ========================================= */
+    h3 {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    margin-top: 1.8rem;
+    border-left: 4px solid var(--accent-color);
+    padding-left: 10px;
+    }
+    
+    ul, ol {
+    padding-left: 1.2rem;
+    margin: 1rem 0;
+    }
+    
+    li {
+    margin-bottom: 0.5rem;
+    }
+    
+    blockquote {
+    background-color: rgba(52, 152, 219, 0.08);
+    border-left: 5px solid var(--accent-color);
+    padding: 15px 20px;
+    margin: 1.5rem 0;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    }
+    
+    pre {
+    background-color: var(--code-bg);
+    color: #f8f8f2;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+    border: 1px solid var(--border-color);
+    }
+    
+    code {
+    background-color: rgba(52, 152, 219, 0.15);
+    color: var(--text-color);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.95rem;
+    }
+    
+    table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.8rem 0;
+    font-size: 0.95rem;
+    }
+    
+    th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    }
+    
+    th {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    font-weight: 600;
+    }
+    
+    footer {
+    text-align: center;
+    padding: 2.5rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    border-top: 1px solid var(--border-color);
+    margin-top: 4rem;
+    }
+    
+    /* =========================================
+    5. MEDIA QUERIES (DISEÑO RESPONSIVE)
+    ========================================= */
+    @media screen and (max-width: 768px) {
+    header {
+    padding: 4.5rem 1rem 2rem 1rem;
+    }
+    
+    header h1 {
+    font-size: 1.7rem;
+    }
+    
+    .theme-toggle {
+    top: 12px;
+    right: 12px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    }
+    
+    main {
+    margin: 1.5rem auto;
+    padding: 0 12px;
+    }
+    
+    .accordion-header {
+    font-size: 1.1rem;
+    padding: 1.2rem;
+    }
+    
+    .content-padding {
+    padding: 0 1.2rem 1.4rem 1.2rem;
+    }
+    
+    /* Evita que las tablas rompan el layout en móviles pequeños */
+    table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    }
+    
+    th, td {
+    padding: 10px;
+    }
+    }
